@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Google QR SMS Auto (Google QMS)",
+  "version": "2.2.0",
+  "description": "Google QMS 一键自动降级短信助手：支持拖拽折叠、Android/iPhone/iPad 全对齐切换、自动捕获 sms:/smsto:/intent: 与二维码验证链接并支持一键复制。",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "scripting",
+    "storage",
+    "tabs",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://accounts.google.com/*",
+    "https://accounts.link.google/*",
+    "https://console.cloud.google.com/*",
+    "https://g.co/*"
+  ],
+  "action": {
+    "default_title": "⚡ 点击一键自动跳转 Console 并测试移动设备验证"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://accounts.google.com/*",
+        "https://accounts.link.google/*"
+      ],
+      "js": ["net_sniffer.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://accounts.google.com/*",
+        "https://accounts.link.google/*",
+        "https://console.cloud.google.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
